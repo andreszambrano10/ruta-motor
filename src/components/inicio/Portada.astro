@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../../datos/rutas';
 import Contenedor from '../ui/Contenedor.astro';
 ---
 
@@ -11,13 +12,13 @@ import Contenedor from '../ui/Contenedor.astro';
         Descubre vehiculos, compara estilos y encuentra la categoria que encaja con tu forma de moverte. Todo empieza con una buena eleccion.
       </p>
       <div class="acciones">
-        <a href="/catalogo" class="btn btn-primario">Explorar catalogo</a>
-        <a href="/guia" class="btn btn-secundario">Aprender a elegir</a>
+        <a href={ruta("/catalogo")} class="btn btn-primario">Explorar catalogo</a>
+        <a href={ruta("/guia")} class="btn btn-secundario">Aprender a elegir</a>
       </div>
     </div>
     <div class="portada-imagen">
       <img
-        src="/imagenes/hero_ruta_motor.webp"
+        src={ruta("/imagenes/hero_ruta_motor.webp")}
         alt="automovil deportivo negro con puertas abiertas"
         width="720"
         height="450"

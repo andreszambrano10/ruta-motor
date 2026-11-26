@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../../datos/rutas';
 import Contenedor from '../ui/Contenedor.astro';
 
 const categorias = [
@@ -34,7 +35,7 @@ const categorias = [
       {
         categorias.map((cat) => (
           <article class="tarjeta">
-            <img src={cat.imagen} alt={cat.alt} width="400" height="250" loading="lazy" />
+            <img src={ruta(cat.imagen)} alt={cat.alt} width="400" height="250" loading="lazy" />
         
             <div class="tarjeta-cuerpo">
               <h3>{cat.titulo}</h3>
@@ -46,7 +47,7 @@ const categorias = [
     </div>
 
     <div class="pie-seccion">
-      <a href="/catalogo" class="btn btn-secundario">Ver todas las categorias</a>
+      <a href={ruta("/catalogo")} class="btn btn-secundario">Ver todas las categorias</a>
     </div>
   </Contenedor>
 </section>

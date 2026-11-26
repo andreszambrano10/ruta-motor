@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../../datos/rutas';
 import Contenedor from '../ui/Contenedor.astro';
 ---
 
@@ -9,7 +10,7 @@ import Contenedor from '../ui/Contenedor.astro';
         <h2>¿Listo para explorar?</h2>
         <p>Recorre el catalogo y descubre distintas formas de llegar mas lejos.</p>
       </div>
-      <a href="/catalogo" class="btn btn-primario">Ver catalogo</a>
+      <a href={ruta("/catalogo")} class="btn btn-primario">Ver catalogo</a>
     </div>
   </Contenedor>
 </section>

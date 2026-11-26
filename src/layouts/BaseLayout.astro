@@ -1,7 +1,12 @@
 ---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/montserrat/latin-700.css';
 import '../styles/global.css';
 import Encabezado from '../components/Encabezado.astro';
 import PieDePagina from '../components/PieDePagina.astro';
+import { ruta } from '../datos/rutas';
 import { SITIO } from '../datos/sitio';
 
 interface Props {
@@ -9,6 +14,8 @@ interface Props {
 }
 
 const { titulo } = Astro.props;
+const paginaURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const imagenOG = new URL(ruta("/og-image.jpg"), Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
@@ -17,6 +24,17 @@ const { titulo } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={SITIO.descripcion} />
+    <link rel="icon" type="image/png" sizes="192x192" href={ruta("/favicon.png")} />
+    <link rel="alternate icon" href={ruta("/favicon.ico")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={SITIO.descripcion} />
+    <meta property="og:url" content={paginaURL.href} />
+    <meta property="og:image" content={imagenOG.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ruta Motor: deportivos, SUV y eléctricos" />
     <title>{titulo}</title>
   </head>
   <body>

@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../../datos/rutas';
 import Contenedor from '../ui/Contenedor.astro';
 ---
 
@@ -9,7 +10,7 @@ import Contenedor from '../ui/Contenedor.astro';
       <p>
         Piensa en tus recorridos habituales, el espacio que necesitas, los costos de uso y las opciones de energia antes de comparar modelos.
       </p>
-      <a href="/guia" class="btn btn-secundario">Leer la guia</a>
+      <a href={ruta("/guia")} class="btn btn-secundario">Leer la guia</a>
     </div>
   </Contenedor>
 </section>

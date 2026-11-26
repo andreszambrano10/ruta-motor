@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../../datos/rutas';
 import Contenedor from '../ui/Contenedor.astro';
 import { VEHICULOS_CATALOGO } from '../../datos/sitio';
 ---
@@ -15,7 +16,7 @@ import { VEHICULOS_CATALOGO } from '../../datos/sitio';
             data-nombre={v.nombre}
             data-indice={idx}
           >
-            <img src={v.imagen} alt={v.alt} width="400" height="250" />
+            <img src={ruta(v.imagen)} alt={v.alt} width="400" height="250" />
             <div class="tarjeta-cuerpo">
               <span class="chip">{v.categoria}</span>
               <h2>{v.nombre}</h2>
@@ -29,7 +30,7 @@ import { VEHICULOS_CATALOGO } from '../../datos/sitio';
                 >
                   Ver detalles
                 </button>
-                <a href="/contacto" class="btn btn-primario">Consultar</a>
+                <a href={ruta("/contacto")} class="btn btn-primario">Consultar</a>
               </div>
             </div>
           </article>
