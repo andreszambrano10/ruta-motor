@@ -1,0 +1,74 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="portada" class="seccion portada">
+  <Contenedor class="portada-grid">
+    <div class="portada-contenido">
+      <span class="etiqueta">EXPLORA EL MUNDO MOTOR</span>
+      <h1>Tu proxima ruta empieza aqui.</h1>
+      <p>
+        Descubre vehiculos, compara estilos y encuentra la categoria que encaja con tu forma de moverte. Todo empieza con una buena eleccion.
+      </p>
+      <div class="acciones">
+        <a href="/catalogo" class="btn btn-primario">Explorar catalogo</a>
+        <a href="/guia" class="btn btn-secundario">Aprender a elegir</a>
+      </div>
+    </div>
+    <div class="portada-imagen">
+      <img
+        src="/imagenes/hero_ruta_motor.webp"
+        alt="automovil deportivo negro con puertas abiertas"
+        width="720"
+        height="450"
+      />
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .portada-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .etiqueta {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--color-marca);
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .portada-imagen img {
+    border-radius: var(--radio);
+    border: var(--borde);
+    width: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .portada-grid {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+</style>

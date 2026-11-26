@@ -1,0 +1,31 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="aviso-datos-ilustrativos" class="seccion-aviso">
+  <Contenedor>
+    <div class="aviso-bloque">
+      <p>
+        Los vehiculos e imagenes de ejemplo son ilustrativos. Esta pagina no confirma inventario, precios, autonomia, consumo ni disponibilidad. Verifica los datos tecnicos con el fabricante o distribuidor autorizado.
+      </p>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .seccion-aviso {
+    padding-bottom: 2rem;
+  }
+
+  .aviso-bloque {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .aviso-bloque p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+</style>

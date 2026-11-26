@@ -1,0 +1,110 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="formulario" class="seccion">
+  <Contenedor>
+    <form id="form-contacto" class="formulario-caja">
+      <div class="campo">
+        <label for="nombre">Nombre *</label>
+        <input type="text" id="nombre" name="nombre" required />
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electronico *</label>
+        <input type="email" id="correo" name="correo" required />
+      </div>
+
+      <div class="campo">
+        <label for="categoria">Categoria de interes</label>
+        <select id="categoria" name="categoria">
+          <option value="Deportivos">Deportivos</option>
+          <option value="SUV">SUV</option>
+          <option value="Electricos">Electricos</option>
+          <option value="Aun no lo se">Aun no lo se</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje *</label>
+        <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+      </div>
+
+      <div class="campo-check">
+        <input type="checkbox" id="consentimiento" name="consentimiento" required />
+        <label for="consentimiento">
+          Acepto que se utilicen mis datos unicamente para responder a este mensaje
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primario">Enviar mensaje</button>
+      <p id="estado-formulario" class="estado-demo" aria-live="polite"></p>
+    </form>
+  </Contenedor>
+</section>
+
+<script>
+  const form = document.getElementById('form-contacto') as HTMLFormElement | null;
+  const estado = document.getElementById('estado-formulario');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (estado) {
+      estado.textContent =
+        'Demostracion visual: no existe un servicio de envio real conectado en esta etapa.';
+    }
+  });
+</script>
+
+<style>
+  .formulario-caja {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+    max-width: 640px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    color: var(--color-texto);
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 0.65rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .campo-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .campo-check input {
+    margin-top: 0.25rem;
+  }
+
+  .estado-demo {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-texto-suave);
+  }
+</style>

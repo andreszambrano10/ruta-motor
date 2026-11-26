@@ -1,0 +1,37 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="cta-consulta" class="seccion">
+  <Contenedor>
+    <div class="cta-caja">
+      <h2>¿Quieres orientacion para comparar opciones?</h2>
+      <a href="/contacto" class="btn btn-primario">Escribir a Ruta Motor</a>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .cta-caja {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .cta-caja {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

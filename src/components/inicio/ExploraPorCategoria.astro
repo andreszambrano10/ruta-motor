@@ -1,0 +1,88 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+
+const categorias = [
+  {
+    titulo: 'Deportivos',
+    descripcion: 'Diseno dinamico y una experiencia de conduccion enfocada en el rendimiento.',
+    imagen: '/imagenes/categoria_deportivos.webp',
+    alt: 'deportivo en carretera',
+  },
+  {
+    titulo: 'SUV',
+    descripcion: 'Espacio y versatilidad para planes cotidianos y escapadas.',
+    imagen: '/imagenes/categoria_suv.webp',
+    alt: 'SUV de diseno moderno',
+  },
+  {
+    titulo: 'Electricos',
+    descripcion: 'Conoce una alternativa de movilidad impulsada por energia electrica.',
+    imagen: '/imagenes/categoria_electricos.webp',
+    alt: 'automovil electrico rojo',
+  },
+];
+---
+
+<section id="explora-por-categoria" class="seccion">
+  <Contenedor>
+    <div class="cabecera-seccion">
+      <h2>¿Que tipo de auto buscas?</h2>
+      <p>Empieza por el estilo de vehiculo que mejor responde a tu dia a dia.</p>
+    </div>
+
+    <div class="grid-3">
+      {
+        categorias.map((cat) => (
+          <article class="tarjeta">
+            <img src={cat.imagen} alt={cat.alt} width="400" height="250" loading="lazy" />
+        
+            <div class="tarjeta-cuerpo">
+              <h3>{cat.titulo}</h3>
+              <p>{cat.descripcion}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="pie-seccion">
+      <a href="/catalogo" class="btn btn-secundario">Ver todas las categorias</a>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .cabecera-seccion {
+    margin-bottom: 2rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tarjeta img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .tarjeta-cuerpo {
+    padding: 1.25rem;
+  }
+
+  .tarjeta-cuerpo p {
+    margin-bottom: 0;
+  }
+
+  .pie-seccion {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+import { VEHICULOS_CATALOGO } from '../../datos/sitio';
+---
+
+<section id="cuadricula-vehiculos" class="seccion-cuadricula">
+  <Contenedor>
+    <div id="lista-vehiculos" class="grid-3">
+      {
+        VEHICULOS_CATALOGO.map((v, idx) => (
+          <article
+            id={v.id}
+            class="tarjeta"
+            data-categoria={v.categoria}
+            data-nombre={v.nombre}
+            data-indice={idx}
+          >
+            <img src={v.imagen} alt={v.alt} width="400" height="250" />
+            <div class="tarjeta-cuerpo">
+              <span class="chip">{v.categoria}</span>
+              <h2>{v.nombre}</h2>
+              <p>{v.descripcion}</p>
+              <div class="acciones-tarjeta">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  disabled
+                  title="Ficha del modelo: ruta POR DEFINIR"
+                >
+                  Ver detalles
+                </button>
+                <a href="/contacto" class="btn btn-primario">Consultar</a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .seccion-cuadricula {
+    padding-bottom: 2.5rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tarjeta img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .tarjeta-cuerpo {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .chip {
+    align-self: flex-start;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radio);
+    border: var(--borde);
+    color: var(--color-texto-suave);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .acciones-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: auto;
+  }
+
+  button[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 768px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

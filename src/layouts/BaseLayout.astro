@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import Encabezado from '../components/Encabezado.astro';
+import PieDePagina from '../components/PieDePagina.astro';
+import { SITIO } from '../datos/sitio';
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={SITIO.descripcion} />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <Encabezado />
+    <main>
+      <slot />
+    </main>
+    <PieDePagina />
+  </body>
+</html>

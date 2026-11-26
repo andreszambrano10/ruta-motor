@@ -1,0 +1,50 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+
+const preguntas = [
+  '¿Cual es mi presupuesto total?',
+  '¿Cuantas personas viajan normalmente?',
+  '¿Donde estacionare?',
+  '¿Que costos de mantenimiento debo investigar?',
+  '¿Que equipamiento de seguridad incluye la version exacta?',
+  '¿Puedo probar el vehiculo y revisar sus condiciones?',
+];
+---
+
+<section id="preguntas-antes-de-decidir" class="seccion">
+  <Contenedor>
+    <div class="bloque-preguntas">
+      <h2>Preguntas antes de decidir</h2>
+      <ul>
+        {preguntas.map((p) => <li>{p}</li>)}
+      </ul>
+      <div class="acciones">
+        <a href="/catalogo" class="btn btn-primario">Explorar categorias</a>
+        <a href="/contacto" class="btn btn-secundario">Pedir orientacion</a>
+      </div>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .bloque-preguntas {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    color: var(--color-texto-suave);
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+import { SITIO } from '../../datos/sitio';
+---
+
+<section id="contacto-directo-y-redes" class="seccion">
+  <Contenedor>
+    <div class="contacto-bloque">
+      <p>
+        <strong>Correo:</strong>{' '}
+        <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>{' '}
+        <span class="nota">(propuesto; crear y verificar antes de publicar)</span>
+      </p>
+      <ul class="lista-redes">
+        {
+          SITIO.redes.map((red) => (
+            <li>
+              <a href={red.url} target="_blank" rel="noopener noreferrer">
+                {red.nombre}
+              </a>{' '}
+              <span class="nota">({red.nota})</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .contacto-bloque {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 1.75rem;
+  }
+
+  .lista-redes {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  a {
+    color: var(--color-marca);
+    font-weight: 600;
+  }
+
+  .nota {
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+  }
+</style>

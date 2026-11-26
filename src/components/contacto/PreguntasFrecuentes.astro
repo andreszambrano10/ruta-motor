@@ -1,0 +1,50 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+
+const faqs = [
+  {
+    pregunta: '¿Venden autos?',
+    respuesta: 'No. Ruta Motor es una vitrina informativa conceptual y no ofrece inventario real.',
+  },
+  {
+    pregunta: '¿Los datos tecnicos son definitivos?',
+    respuesta: 'No. Deben verificarse con el fabricante o distribuidor.',
+  },
+  {
+    pregunta: '¿Puedo pedir una recomendacion?',
+    respuesta: 'Si, mediante el formulario de contacto del proyecto.',
+  },
+];
+---
+
+<section id="preguntas-frecuentes" class="seccion">
+  <Contenedor>
+    <h2>Preguntas frecuentes</h2>
+    <div class="lista-faq">
+      {
+        faqs.map((item) => (
+          <div class="tarjeta faq-item">
+            <h3>{item.pregunta}</h3>
+            <p>{item.respuesta}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .lista-faq {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-item {
+    padding: 1.25rem;
+  }
+
+  .faq-item p {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="filtros" class="seccion-filtros" aria-label="Filtros del catalogo">
+  <Contenedor>
+    <div class="barra-filtros">
+      <div class="grupo-control">
+        <label for="filtro-categoria">Categoria</label>
+        <select id="filtro-categoria">
+          <option value="Todas">Todas</option>
+          <option value="Deportivos">Deportivos</option>
+          <option value="SUV">SUV</option>
+          <option value="Electricos">Electricos</option>
+        </select>
+      </div>
+
+      <div class="grupo-control">
+        <label for="filtro-orden">Orden</label>
+        <select id="filtro-orden">
+          <option value="recomendados">Recomendados</option>
+          <option value="az">Nombre A-Z</option>
+        </select>
+      </div>
+
+      <button type="button" id="limpiar-filtros" class="btn btn-secundario">
+        Limpiar filtros
+      </button>
+    </div>
+  </Contenedor>
+</section>
+
+<script>
+  const selectCat = document.getElementById('filtro-categoria') as HTMLSelectElement | null;
+  const selectOrden = document.getElementById('filtro-orden') as HTMLSelectElement | null;
+  const btnLimpiar = document.getElementById('limpiar-filtros');
+
+  function aplicarFiltros() {
+    const grid = document.getElementById('lista-vehiculos');
+    if (!grid || !selectCat || !selectOrden) return;
+
+    const categoria = selectCat.value;
+    const orden = selectOrden.value;
+    const tarjetas = Array.from(grid.querySelectorAll<HTMLElement>('[data-categoria]'));
+
+    tarjetas.forEach((card) => {
+      const cardCat = card.dataset.categoria || '';
+      card.style.display = categoria === 'Todas' || cardCat === categoria ? '' : 'none';
+    });
+
+    const ordenadas = [...tarjetas].sort((a, b) => {
+      if (orden === 'az') {
+        return (a.dataset.nombre || '').localeCompare(b.dataset.nombre || '');
+      }
+      return Number(a.dataset.indice || 0) - Number(b.dataset.indice || 0);
+    });
+
+    ordenadas.forEach((card) => grid.appendChild(card));
+  }
+
+  selectCat?.addEventListener('change', aplicarFiltros);
+  selectOrden?.addEventListener('change', aplicarFiltros);
+  btnLimpiar?.addEventListener('click', () => {
+    if (selectCat) selectCat.value = 'Todas';
+    if (selectOrden) selectOrden.value = 'recomendados';
+    aplicarFiltros();
+  });
+
+  const hash = window.location.hash.replace('#', '');
+  const mapaHash: Record<string, string> = {
+    deportivos: 'Deportivos',
+    suv: 'SUV',
+    electricos: 'Electricos',
+  };
+  if (hash && mapaHash[hash] && selectCat) {
+    selectCat.value = mapaHash[hash];
+    aplicarFiltros();
+  }
+</script>
+
+<style>
+  .seccion-filtros {
+    padding-bottom: 1.5rem;
+  }
+
+  .barra-filtros {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .grupo-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  label {
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+  }
+
+  select {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 0.6rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 768px) {
+    .barra-filtros {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+
+    .grupo-control {
+      min-width: 210px;
+    }
+  }
+</style>

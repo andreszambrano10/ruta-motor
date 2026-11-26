@@ -1,0 +1,88 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+
+const modelos = [
+  {
+    titulo: 'Deportivo moderno',
+    descripcion: 'Lineas deportivas y perfil bajo.',
+    imagen: '/imagenes/modelo_deportivo.webp',
+    alt: 'deportivo moderno',
+    enlace: '/catalogo#deportivos',
+  },
+  {
+    titulo: 'SUV urbano',
+    descripcion: 'Una carroceria versatil para ciudad y viajes.',
+    imagen: '/imagenes/modelo_suv.webp',
+    alt: 'SUV de diseno moderno',
+    enlace: '/catalogo#suv',
+  },
+  {
+    titulo: 'Electrico contemporaneo',
+    descripcion: 'Diseno limpio y movilidad electrica.',
+    imagen: '/imagenes/modelo_electrico.webp',
+    alt: 'vehiculo electrico en entorno moderno',
+    enlace: '/catalogo#electricos',
+  },
+];
+---
+
+<section id="modelos-destacados" class="seccion">
+  <Contenedor>
+    <div class="cabecera-seccion">
+      <h2>Disenados para distintas rutas.</h2>
+      <p>
+        Una seleccion visual para comenzar a explorar. Las imagenes y nombres de ejemplo no representan disponibilidad comercial.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      {
+        modelos.map((m) => (
+          <article class="tarjeta">
+            <img src={m.imagen} alt={m.alt} width="400" height="250" />
+            <div class="tarjeta-cuerpo">
+              <h3>{m.titulo}</h3>
+              <p>{m.descripcion}</p>
+              <a href={m.enlace} class="btn btn-primario">Ver detalles</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .cabecera-seccion {
+    margin-bottom: 2rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tarjeta img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .tarjeta-cuerpo {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tarjeta-cuerpo p {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

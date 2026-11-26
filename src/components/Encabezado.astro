@@ -1,0 +1,152 @@
+---
+import Contenedor from './ui/Contenedor.astro';
+import { SITIO, MENU } from '../datos/sitio';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="encabezado">
+  <Contenedor class="encabezado-inner">
+    <a href="/" class="logo-link" aria-label={SITIO.nombre}>
+      <img src={SITIO.logo.src} alt={SITIO.logo.alt} width="190" height="40" />
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      id="btn-menu"
+    >
+      Menu
+    </button>
+
+    <nav id="menu-principal" class="nav" aria-label="Navegacion principal">
+      <ul>
+        {
+          MENU.map((item) => {
+            const activo =
+              item.ruta === '/'
+                ? pathname === '/'
+                : pathname.startsWith(item.ruta);
+            return (
+              <li>
+                <a href={item.ruta} class={activo ? 'activo' : undefined}>
+                  {item.texto}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </Contenedor>
+</header>
+
+<script>
+  const btn = document.getElementById('btn-menu');
+  const nav = document.getElementById('menu-principal');
+  btn?.addEventListener('click', () => {
+    const abierto = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!abierto));
+    nav?.classList.toggle('abierto');
+  });
+</script>
+
+<style>
+  .encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--color-fondo);
+    border-bottom: var(--borde);
+  }
+
+  .encabezado-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo-link img {
+    height: 38px;
+    width: auto;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    border: var(--borde);
+    border-radius: var(--radio);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .nav {
+    display: none;
+    width: 100%;
+    padding-bottom: 1rem;
+  }
+
+  .nav.abierto {
+    display: block;
+  }
+
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nav a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radio);
+    color: var(--color-texto-suave);
+    font-weight: 500;
+  }
+
+  .nav a:hover,
+  .nav a.activo {
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+  }
+
+  .nav a.activo {
+    border-left: 3px solid var(--color-marca);
+  }
+
+  @media (min-width: 768px) {
+    .menu-toggle {
+      display: none;
+    }
+
+    .nav {
+      display: block;
+      width: auto;
+      padding-bottom: 0;
+    }
+
+    .nav ul {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav a.activo {
+      border-left: none;
+      border-bottom: 2px solid var(--color-marca);
+    }
+  }
+</style>

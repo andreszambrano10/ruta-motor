@@ -1,0 +1,57 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+
+const categorias = [
+  {
+    titulo: 'Deportivo',
+    descripcion: 'prioriza estilo y sensaciones de conduccion; comprueba si responde al uso diario que necesitas.',
+  },
+  {
+    titulo: 'SUV',
+    descripcion: 'suele ofrecer una posicion de asiento elevada y espacio flexible; compara dimensiones y consumo.',
+  },
+  {
+    titulo: 'Electrico',
+    descripcion: 'funciona con motor electrico; revisa autonomia, tiempos y opciones de carga segun tus recorridos.',
+  },
+];
+---
+
+<section id="conoce-las-categorias" class="seccion">
+  <Contenedor>
+    <h2>Conoce las categorias</h2>
+    <div class="grid-3">
+      {
+        categorias.map((c) => (
+          <div class="tarjeta bloque">
+            <h3>{c.titulo}</h3>
+            <p>{c.descripcion}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .bloque {
+    padding: 1.25rem;
+  }
+
+  .bloque p {
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

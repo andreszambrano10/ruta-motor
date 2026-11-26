@@ -1,0 +1,29 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="como-elegir" class="seccion">
+  <Contenedor>
+    <div class="bloque-destacado">
+      <h2>El auto correcto empieza con las preguntas correctas.</h2>
+      <p>
+        Piensa en tus recorridos habituales, el espacio que necesitas, los costos de uso y las opciones de energia antes de comparar modelos.
+      </p>
+      <a href="/guia" class="btn btn-secundario">Leer la guia</a>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .bloque-destacado {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+  }
+
+  .bloque-destacado p {
+    max-width: 65ch;
+    margin-bottom: 1.5rem;
+  }
+</style>

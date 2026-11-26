@@ -1,0 +1,28 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="informacion-responsable" class="seccion">
+  <Contenedor>
+    <div class="bloque-responsable">
+      <h2>Informacion responsable</h2>
+      <p>
+        Las fotografias pueden ser ilustrativas. No afirmamos representar una concesionaria real ni vender vehiculos. Los precios, disponibilidad y datos tecnicos deben verificarse con fuentes oficiales antes de cualquier decision de compra.
+      </p>
+      <a href="/catalogo" class="btn btn-primario">Explorar el catalogo</a>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .bloque-responsable {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+  }
+
+  .bloque-responsable p {
+    margin-bottom: 1.5rem;
+  }
+</style>

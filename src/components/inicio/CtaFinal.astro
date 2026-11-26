@@ -1,0 +1,40 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+---
+
+<section id="cta-final" class="seccion">
+  <Contenedor>
+    <div class="cta-caja">
+      <div>
+        <h2>¿Listo para explorar?</h2>
+        <p>Recorre el catalogo y descubre distintas formas de llegar mas lejos.</p>
+      </div>
+      <a href="/catalogo" class="btn btn-primario">Ver catalogo</a>
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .cta-caja {
+    background-color: var(--color-superficie);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .cta-caja p {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 768px) {
+    .cta-caja {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+
+const rutinas = [
+  {
+    titulo: 'Ciudad',
+    descripcion: 'considera dimensiones, facilidad de estacionamiento y consumo.',
+  },
+  {
+    titulo: 'Viajes frecuentes',
+    descripcion: 'revisa comodidad, espacio de equipaje y seguridad.',
+  },
+  {
+    titulo: 'Familia o carga',
+    descripcion: 'compara plazas, accesos y capacidad util.',
+  },
+  {
+    titulo: 'Interes en electrificacion',
+    descripcion: 'investiga donde cargar, autonomia real y garantia de bateria.',
+  },
+];
+---
+
+<section id="empieza-por-tu-rutina" class="seccion">
+  <Contenedor>
+    <h2>Empieza por tu rutina</h2>
+    <div class="grid-rutinas">
+      {
+        rutinas.map((r) => (
+          <div class="tarjeta bloque">
+            <h3>{r.titulo}</h3>
+            <p>{r.descripcion}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  .grid-rutinas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .bloque {
+    padding: 1.25rem;
+  }
+
+  .bloque p {
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .grid-rutinas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
