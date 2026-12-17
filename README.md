@@ -1,41 +1,56 @@
-# Ruta Motor — TC1 Complementos
+# Ruta Motor — Truco y ajustes
 
-Proyecto académico de catálogo automotor realizado con Astro. Conserva las cinco páginas, el logotipo y las fotografías del P2.
+Proyecto académico de catálogo automotor construido con Astro. Conserva el sitio del P2, las fotografías, la marca y los complementos del TC1.
 
-## Complementos solicitados
+## Truco: Encuentra tu próxima ruta
 
-| Criterio | Implementación |
+En la página Inicio, debajo de la portada, responde las tres preguntas del selector y pulsa **Descubrir mi auto**. La recomendación cambia según el uso, la prioridad y el acceso a recarga: deportivos, SUV o eléctricos. Incluye explicación, acceso a la ficha y al catálogo filtrado; se puede restablecer para probar cada combinación.
+
+## Ajustes del plan original
+
+El plan se conserva en `pack/Plan_Web_Ruta_Motor.pdf`.
+
+| Apartado | Cambio aplicado |
 | --- | --- |
-| Repositorio limpio | `.gitignore` excluye `node_modules/`, `dist/` y `.astro/`. |
-| Historial | Dos commits locales: P2 (sitio con imágenes) y TC1 (complementos). |
-| Favicon | `public/favicon.png` y `public/favicon.ico`, enlazados desde el head común. |
-| Ícono para Google | PNG cuadrado de 192 × 192 px (4 × 48). |
-| Open Graph | Título, descripción, URL absoluta, imagen de 1200 × 630 px y sus dimensiones; en las cinco páginas. |
-| Compilación | `npm run verificar` ejecuta Astro Check y Astro Build. El workflow de GitHub Actions verifica cada push. |
+| Inicio | Categorías enlazadas al filtro correcto y modelos destacados conectados a fichas reales. |
+| Catálogo | Búsqueda sin distinción de tildes, categoría, orden alfabético, contador, estado vacío, limpieza, etiquetas y tres fichas de detalle. Consulta con categoría preseleccionada. |
+| Guía | Sección sobre combustión, híbridos y eléctricos. |
+| Nosotros | Acceso directo al catálogo y aviso editorial. |
+| Contacto | Formulario validado, preparación de consulta para copiar o descargar, preguntas frecuentes desplegables. No simula envío a un servidor. |
+| Navegación | Menú móvil con cierre, CTA de catálogo y página de privacidad; se conservan las rutas con el subdirectorio de GitHub Pages. |
+| Complementos | Favicon, icono cuadrado 192 × 192 y Open Graph 1200 × 630 preservados. |
 
-## Ejecutar localmente
+El proyecto es ficticio: el correo y las cuentas sociales del plan no están confirmados, por lo que no se presentan como canales activos. Las referencias visuales del plan se conservan como esquemas originales. Las fichas son editoriales; no afirman disponibilidad comercial ni datos de modelos sin verificar.
 
-```sh
-npm ci
-npm run verificar
-npm run dev
+## Ver y comprobar el proyecto (Windows, PowerShell)
+
+Descomprime el ZIP entero, abre en VS Code la carpeta interior `ruta-motor` donde está `package.json`. En Terminal → Nueva terminal, ejecuta:
+
+```powershell
+npm.cmd ci
+npm.cmd test
+npm.cmd run verificar
+npm.cmd run dev
 ```
 
-## Subir a GitHub
+Abre la dirección Local que sale en la terminal. No cierres la terminal mientras quieras ver la página. Para las pruebas usa Node.js 22 o posterior.
 
-Descomprime el ZIP completo (incluye la carpeta oculta `.git`; no debes ejecutar `git init`). Crea un repositorio público vacío llamado `ruta-motor` en tu cuenta, sin README, licencia ni .gitignore iniciales. Abre la carpeta que contiene package.json en VS Code:
+## Subir al repositorio existente
 
-```sh
-git log --oneline
-git remote add origin https://github.com/TU-USUARIO/ruta-motor.git
+La carpeta incluye el historial Git y el remoto del repositorio existente. No ejecutes git init ni crees un repositorio nuevo.
+
+```powershell
+git log --oneline -4
+git remote -v
 git push -u origin main
 ```
 
-Reemplaza TU-USUARIO por el usuario real de GitHub y completa la autenticación si Git te la solicita. Entrega en Canvas el enlace de ese repositorio público, no el ZIP.
+Si Git informa que hay nuevos commits remotos, detente y revisa el historial antes de integrar cambios. No uses push --force.
 
-## Publicar el sitio (opcional; recomendado para Open Graph)
+Repositorio: https://github.com/andreszambrano10/ruta-motor
 
-En GitHub abre Settings → Pages → Source → GitHub Actions.
-En Actions elige «Publicar Ruta Motor en Pages» → Run workflow. El sitio se publicará en `https://TU-USUARIO.github.io/ruta-motor/`: GitHub Actions determina automáticamente la URL y el subdirectorio desde GITHUB_REPOSITORY. Para otro dominio, establece SITE_URL con su URL pública completa antes de compilar. No se requiere editar las rutas manualmente.
+## Publicación
 
-El formulario de contacto es una demostración del proyecto P2, sin servicio de envío conectado.
+Si se necesita ver el sitio en internet, abre Settings → Pages → Source → GitHub Actions. Luego abre Actions → Publicar Ruta Motor en Pages → Run workflow (rama main). Al terminar, verifica la página en https://andreszambrano10.github.io/ruta-motor/. La entrega de la rúbrica es el enlace del repositorio.
+
+La compilación y pruebas también se ejecutan con GitHub Actions al subir cambios.

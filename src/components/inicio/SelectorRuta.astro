@@ -1,0 +1,117 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+import { VEHICULOS_CATALOGO } from '../../datos/sitio';
+import { ruta } from '../../datos/rutas';
+---
+<section id="selector-ruta" class="seccion" aria-labelledby="titulo-selector">
+  <Contenedor>
+    <div class="selector">
+      <div class="intro">
+        <span class="marca">RUTA MOTOR</span>
+        <h2 id="titulo-selector">Encuentra tu próxima ruta</h2>
+        <p>Responde tres preguntas y descubre qué categoría de auto se adapta mejor a tus preferencias.</p>
+      </div>
+      <form id="form-selector" class="preguntas">
+        <div class="campo">
+          <label for="uso-ruta">¿Qué recorridos harías más?</label>
+          <select id="uso-ruta" name="uso" required>
+            <option value="">Elige tu rutina</option>
+            <option value="ciudad">Ciudad y actividades diarias</option>
+            <option value="familia">Viajes en familia o con equipaje</option>
+            <option value="ocio">Paseos y fines de semana</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="prioridad-ruta">¿Qué valoras más?</label>
+          <select id="prioridad-ruta" name="prioridad" required>
+            <option value="">Elige tu prioridad</option>
+            <option value="diseno">Diseño y estilo deportivo</option>
+            <option value="espacio">Espacio y versatilidad</option>
+            <option value="electricidad">Movilidad eléctrica</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="carga-ruta">¿Tienes acceso a recarga eléctrica?</label>
+          <select id="carga-ruta" name="carga" required>
+            <option value="">Elige una opción</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+            <option value="duda">No estoy seguro</option>
+          </select>
+        </div>
+        <div class="acciones">
+          <button class="btn btn-primario" type="submit">Descubrir mi auto</button>
+          <button class="btn btn-secundario" type="reset">Restablecer</button>
+        </div>
+      </form>
+      <p class="nota" id="resultado-selector" role="status" aria-live="polite">La recomendación es orientativa; compara las características reales antes de decidir.</p>
+      <div id="recomendaciones-ruta">
+        {VEHICULOS_CATALOGO.map(v => (
+          <article class="resultado tarjeta" data-recomendacion={v.id} hidden>
+            <img src={ruta(v.imagen)} alt={v.alt} width="400" height="250" loading="lazy" />
+            <div class="resultado-texto">
+              <p class="marca">TU CATEGORÍA RECOMENDADA</p>
+              <h3>{v.categoria}</h3>
+              <p data-motivo></p>
+              <p data-nota hidden></p>
+              <div class="acciones">
+                <a href={ruta('/catalogo/' + v.id + '/')} class="btn btn-primario">Ver ficha</a>
+                <a href={ruta('/catalogo/?categoria=' + v.id)} class="btn btn-secundario">Ver catálogo filtrado</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Contenedor>
+</section>
+<script>
+  import { recomendar, type Uso, type Prioridad, type Carga } from '../../datos/recomendacion';
+  const form = document.querySelector<HTMLFormElement>('#form-selector');
+  const estado = document.querySelector<HTMLElement>('#resultado-selector');
+  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('[data-recomendacion]'));
+  const inicial = 'La recomendación es orientativa; compara las características reales antes de decidir.';
+  function limpiar() {
+    tarjetas.forEach(t => t.hidden = true);
+    if (estado) estado.textContent = inicial;
+  }
+  form?.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const datos = new FormData(form);
+    const r = recomendar(datos.get('uso') as Uso, datos.get('prioridad') as Prioridad, datos.get('carga') as Carga);
+    tarjetas.forEach(t => {
+      t.hidden = t.dataset.recomendacion !== r.resultado;
+      if (!t.hidden) {
+        const motivo = t.querySelector<HTMLElement>('[data-motivo]');
+        const nota = t.querySelector<HTMLElement>('[data-nota]');
+        if (motivo) motivo.textContent = r.motivo;
+        if (nota) { nota.textContent = r.nota; nota.hidden = !r.nota; }
+        if (estado) estado.textContent = 'Resultado: ' + t.querySelector('h3')?.textContent + '. ' + inicial;
+      }
+    });
+  });
+  form?.addEventListener('reset', limpiar);
+  form?.addEventListener('change', limpiar);
+</script>
+<style>
+  .selector { background: var(--color-superficie); border: var(--borde); border-top: 4px solid var(--color-marca); border-radius: var(--radio); padding: clamp(1.25rem, 4vw, 2.5rem); }
+  .intro { max-width: 66ch; }
+  .marca { display: block; font-size: .76rem; letter-spacing: .1em; font-weight: 700; color: var(--color-texto-suave); margin-bottom: .6rem; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .75rem; }
+  .preguntas { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .campo { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+  label { font-weight: 600; font-size: .9rem; }
+  select { width: 100%; padding: .68rem .8rem; background: var(--color-fondo); color: var(--color-texto); border: var(--borde); border-radius: var(--radio); font: inherit; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .6rem; align-items: start; }
+  .nota { font-size: .88rem; margin: 1rem 0 0; }
+  .resultado { display: grid; background: var(--color-fondo); margin-top: 1.5rem; }
+  .resultado img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+  .resultado-texto { padding: 1.25rem; }
+  .resultado-texto h3 { font-size: 1.65rem; margin-bottom: .75rem; }
+  @media (min-width: 768px) {
+    .preguntas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .preguntas .acciones { grid-column: 1 / -1; }
+    .resultado { grid-template-columns: 0.85fr 1.15fr; }
+  }
+</style>

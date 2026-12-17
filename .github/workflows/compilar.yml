@@ -1,4 +1,4 @@
-name: Verificar TC1
+name: Verificar Ruta Motor
 on:
   push:
     branches: [main]
@@ -17,3 +17,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verificar
+      - run: npm test

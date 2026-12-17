@@ -39,7 +39,8 @@ import { VEHICULOS_CATALOGO } from '../../datos/sitio';
         </label>
       </div>
 
-      <button type="submit" class="btn btn-primario">Preparar mensaje</button>
+      <button type="submit" id="preparar-consulta" class="btn btn-primario" disabled>Preparar mensaje</button>
+      <noscript><p>Activa JavaScript para preparar tu consulta.</p></noscript>
       <p id="estado-formulario" class="estado-demo" aria-live="polite"></p>
       <div id="consulta-lista" class="campo" hidden>
         <label for="texto-consulta">Tu consulta preparada</label>
@@ -60,6 +61,8 @@ import { VEHICULOS_CATALOGO } from '../../datos/sitio';
   const lista = document.querySelector<HTMLElement>('#consulta-lista');
   const salida = document.querySelector<HTMLTextAreaElement>('#texto-consulta');
   const categoria = document.querySelector<HTMLSelectElement>('#categoria');
+  const boton = document.querySelector<HTMLButtonElement>('#preparar-consulta');
+  if (boton) boton.disabled = false;
   const inicial = new URLSearchParams(location.search).get('categoria');
   if (categoria && inicial && Array.from(categoria.options).some(o => o.value === inicial)) categoria.value = inicial;
 

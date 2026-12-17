@@ -1,8 +1,8 @@
 export const SITIO = {
   nombre: 'Ruta Motor',
-  eslogan: 'Tu próxima ruta empieza aqui.',
+  eslogan: 'Tu próxima ruta empieza aquí.',
   descripcion:
-    'Ruta Motor reúne deportivos, SUV y autos electricos en una vitrina clara y moderna. Explora modelos, compara caracteristicas y encuentra tu próxima ruta.',
+    'Ruta Motor reúne deportivos, SUV y autos eléctricos en una vitrina clara y moderna. Explora modelos, compara características y encuentra tu próxima ruta.',
   logo: {
     src: '/logos/ruta_motor_logo.jpg',
     alt: 'RUTA MOTOR',
@@ -24,7 +24,7 @@ export const VEHICULOS_CATALOGO = [
     id: 'deportivos',
     nombre: 'Deportivo moderno',
     categoria: 'Deportivos',
-    descripcion: 'Perfil bajo, diseño dinámico y enfoque en la experiencia de conduccion.',
+    descripcion: 'Perfil bajo, diseño dinámico y enfoque en la experiencia de conducción.',
     imagen: '/imagenes/catalogo_deportivo.webp',
     alt: 'Vehículo deportivo de tres cuartos frontal',
     etiquetas: ['Perfil bajo', 'Diseño deportivo'],

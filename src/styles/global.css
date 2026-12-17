@@ -128,3 +128,5 @@ a {
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 767px) { .seccion { padding: 2.25rem 0; } }
+
+#selector-ruta { scroll-margin-top: 5rem; }
