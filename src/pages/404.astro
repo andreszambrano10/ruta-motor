@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contenedor from '../components/ui/Contenedor.astro';
+import { ruta } from '../datos/rutas';
+---
+<BaseLayout titulo="Página no encontrada | Ruta Motor" descripcion="No encontramos esa dirección en Ruta Motor. Vuelve al inicio o explora el catálogo de categorías para continuar tu recorrido." noindex>
+  <section class="seccion no-encontrada">
+    <Contenedor>
+      <p class="codigo">Error 404</p>
+      <h1>Esta ruta no existe.</h1>
+      <p>La dirección puede estar mal escrita o la página ya no está disponible. Continúa explorando Ruta Motor.</p>
+      <div class="acciones">
+        <a class="btn btn-primario" href={ruta('/')}>Volver al inicio</a>
+        <a class="btn btn-secundario" href={ruta('/catalogo/')}>Explorar catálogo</a>
+      </div>
+    </Contenedor>
+  </section>
+</BaseLayout>
+<style>
+  .no-encontrada { min-height: 58vh; display: grid; align-items: center; }
+  .codigo { font-weight: 700; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-texto-suave); }
+  h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+  p { max-width: 55ch; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+</style>

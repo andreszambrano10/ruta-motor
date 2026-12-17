@@ -11,8 +11,14 @@ export function getStaticPaths() {
   }));
 }
 const { vehiculo: v } = Astro.props;
+const descripciones = {
+  deportivos: 'Descubre el perfil de los autos deportivos, sus características de diseño y los aspectos de comodidad, espacio y mantenimiento que conviene comparar.',
+  suv: 'Conoce los SUV urbanos: espacio interior, capacidad de carga y versatilidad. Revisa criterios de consumo, dimensiones y equipamiento en Ruta Motor.',
+  electricos: 'Explora la movilidad eléctrica y conoce los criterios para comparar autonomía, batería, puntos de recarga y costos antes de elegir un auto eléctrico.',
+};
+const descripcion = descripciones[v.id as keyof typeof descripciones];
 ---
-<BaseLayout titulo={v.nombre + ' | Ruta Motor'}>
+<BaseLayout titulo={v.nombre + ' | Ruta Motor'} descripcion={descripcion}>
   <section class="seccion">
     <Contenedor>
       <a class="volver" href={ruta('/catalogo/')}>← Volver al catálogo</a>
