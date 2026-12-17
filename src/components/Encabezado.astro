@@ -19,10 +19,10 @@ const pathname = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/'
       aria-controls="menu-principal"
       id="btn-menu"
     >
-      Menu
+      Menú
     </button>
 
-    <nav id="menu-principal" class="nav" aria-label="Navegacion principal">
+    <nav id="menu-principal" class="nav" aria-label="Navegación principal">
       <ul>
         {
           MENU.map((item) => {
@@ -32,13 +32,14 @@ const pathname = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/'
                 : pathname.startsWith(item.ruta);
             return (
               <li>
-                <a href={ruta(item.ruta)} class={activo ? 'activo' : undefined}>
+                <a href={ruta(item.ruta)} class={activo ? 'activo' : undefined} aria-current={activo ? 'page' : undefined}>
                   {item.texto}
                 </a>
               </li>
             );
           })
         }
+        <li><a class="nav-cta" href={ruta("/catalogo/")}>Explorar catálogo</a></li>
       </ul>
     </nav>
   </Contenedor>
@@ -51,6 +52,17 @@ const pathname = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/'
     const abierto = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!abierto));
     nav?.classList.toggle('abierto');
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    btn?.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('abierto');
+  }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+      btn.setAttribute('aria-expanded', 'false');
+      nav?.classList.remove('abierto');
+      btn.focus();
+    }
   });
 </script>
 
@@ -128,6 +140,7 @@ const pathname = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/'
     border-left: 3px solid var(--color-marca);
   }
 
+  .nav a.nav-cta { background: var(--color-marca); color: #fff; font-weight: 600; }
   @media (min-width: 768px) {
     .menu-toggle {
       display: none;

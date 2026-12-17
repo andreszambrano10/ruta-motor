@@ -1,56 +1,16 @@
 ---
 import Contenedor from '../ui/Contenedor.astro';
-import { SITIO } from '../../datos/sitio';
+import { ruta } from '../../datos/rutas';
 ---
-
-<section id="contacto-directo-y-redes" class="seccion">
-  <Contenedor>
-    <div class="contacto-bloque">
-      <p>
-        <strong>Correo:</strong>{' '}
-        <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>{' '}
-        <span class="nota">(propuesto; crear y verificar antes de publicar)</span>
-      </p>
-      <ul class="lista-redes">
-        {
-          SITIO.redes.map((red) => (
-            <li>
-              <a href={red.url} target="_blank" rel="noopener noreferrer">
-                {red.nombre}
-              </a>{' '}
-              <span class="nota">({red.nota})</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </Contenedor>
-</section>
-
+<section class="seccion"><Contenedor>
+  <div class="tarjeta contacto-bloque">
+    <h2>Otros canales</h2>
+    <p>El correo y las redes de Ruta Motor aún no están confirmados. Mientras tanto, puedes preparar una consulta o continuar explorando la guía y el catálogo.</p>
+    <a href={ruta('/guia/')} class="btn btn-secundario">Consultar la guía</a>
+    <a href={ruta('/catalogo/')} class="btn btn-secundario">Explorar catálogo</a>
+  </div>
+</Contenedor></section>
 <style>
-  .contacto-bloque {
-    background-color: var(--color-superficie);
-    border: var(--borde);
-    border-radius: var(--radio);
-    padding: 1.75rem;
-  }
-
-  .lista-redes {
-    list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  a {
-    color: var(--color-marca);
-    font-weight: 600;
-  }
-
-  .nota {
-    font-size: 0.85rem;
-    color: var(--color-texto-suave);
-  }
+  .contacto-bloque { padding: 1.75rem; }
+  .btn { margin: .25rem .5rem .25rem 0; }
 </style>

@@ -6,12 +6,16 @@ import Contenedor from '../ui/Contenedor.astro';
   <Contenedor>
     <div class="barra-filtros">
       <div class="grupo-control">
-        <label for="filtro-categoria">Categoria</label>
+        <label for="filtro-busqueda">Buscar</label>
+        <input id="filtro-busqueda" type="search" placeholder="Nombre o característica" />
+      </div>
+      <div class="grupo-control">
+        <label for="filtro-categoria">Categoría</label>
         <select id="filtro-categoria">
-          <option value="Todas">Todas</option>
-          <option value="Deportivos">Deportivos</option>
-          <option value="SUV">SUV</option>
-          <option value="Electricos">Electricos</option>
+          <option value="">Todas</option>
+          <option value="deportivos">Deportivos</option>
+          <option value="suv">SUV</option>
+          <option value="electricos">Eléctricos</option>
         </select>
       </div>
 
@@ -27,55 +31,52 @@ import Contenedor from '../ui/Contenedor.astro';
         Limpiar filtros
       </button>
     </div>
+    <p id="conteo-resultados" aria-live="polite" class="conteo">3 vehículos</p>
   </Contenedor>
 </section>
 
 <script>
-  const selectCat = document.getElementById('filtro-categoria') as HTMLSelectElement | null;
-  const selectOrden = document.getElementById('filtro-orden') as HTMLSelectElement | null;
-  const btnLimpiar = document.getElementById('limpiar-filtros');
+  const categoria = document.querySelector<HTMLSelectElement>('#filtro-categoria');
+  const orden = document.querySelector<HTMLSelectElement>('#filtro-orden');
+  const busqueda = document.querySelector<HTMLInputElement>('#filtro-busqueda');
+  const grid = document.querySelector<HTMLElement>('#lista-vehiculos');
+  const vacio = document.querySelector<HTMLElement>('#sin-resultados');
+  const conteo = document.querySelector<HTMLElement>('#conteo-resultados');
+  const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
   function aplicarFiltros() {
-    const grid = document.getElementById('lista-vehiculos');
-    if (!grid || !selectCat || !selectOrden) return;
-
-    const categoria = selectCat.value;
-    const orden = selectOrden.value;
+    if (!categoria || !orden || !busqueda || !grid) return;
     const tarjetas = Array.from(grid.querySelectorAll<HTMLElement>('[data-categoria]'));
-
+    let visibles = 0;
     tarjetas.forEach((card) => {
-      const cardCat = card.dataset.categoria || '';
-      card.style.display = categoria === 'Todas' || cardCat === categoria ? '' : 'none';
+      const texto = normalizar((card.dataset.nombre || '') + ' ' + (card.dataset.busqueda || ''));
+      card.hidden = (categoria.value !== '' && card.dataset.categoria !== categoria.value) || !texto.includes(normalizar(busqueda.value));
+      if (!card.hidden) visibles++;
     });
-
-    const ordenadas = [...tarjetas].sort((a, b) => {
-      if (orden === 'az') {
-        return (a.dataset.nombre || '').localeCompare(b.dataset.nombre || '');
-      }
-      return Number(a.dataset.indice || 0) - Number(b.dataset.indice || 0);
-    });
-
-    ordenadas.forEach((card) => grid.appendChild(card));
+    tarjetas.sort((a, b) => orden.value === 'az'
+      ? (a.dataset.nombre || '').localeCompare(b.dataset.nombre || '', 'es')
+      : Number(a.dataset.indice || 0) - Number(b.dataset.indice || 0));
+    tarjetas.forEach(card => grid.appendChild(card));
+    if (vacio) vacio.hidden = visibles !== 0;
+    if (conteo) conteo.textContent = visibles + (visibles === 1 ? ' vehículo' : ' vehículos');
+    const url = new URL(window.location.href);
+    if (categoria.value) url.searchParams.set('categoria', categoria.value); else url.searchParams.delete('categoria');
+    url.hash = '';
+    history.replaceState(null, '', url);
   }
 
-  selectCat?.addEventListener('change', aplicarFiltros);
-  selectOrden?.addEventListener('change', aplicarFiltros);
-  btnLimpiar?.addEventListener('click', () => {
-    if (selectCat) selectCat.value = 'Todas';
-    if (selectOrden) selectOrden.value = 'recomendados';
+  const inicial = new URLSearchParams(location.search).get('categoria') || location.hash.slice(1);
+  if (categoria && Array.from(categoria.options).some(o => o.value === inicial)) categoria.value = inicial;
+  categoria?.addEventListener('change', aplicarFiltros);
+  orden?.addEventListener('change', aplicarFiltros);
+  busqueda?.addEventListener('input', aplicarFiltros);
+  document.querySelector('#limpiar-filtros')?.addEventListener('click', () => {
+    if (categoria) categoria.value = '';
+    if (orden) orden.value = 'recomendados';
+    if (busqueda) busqueda.value = '';
     aplicarFiltros();
   });
-
-  const hash = window.location.hash.replace('#', '');
-  const mapaHash: Record<string, string> = {
-    deportivos: 'Deportivos',
-    suv: 'SUV',
-    electricos: 'Electricos',
-  };
-  if (hash && mapaHash[hash] && selectCat) {
-    selectCat.value = mapaHash[hash];
-    aplicarFiltros();
-  }
+  aplicarFiltros();
 </script>
 
 <style>
@@ -104,7 +105,7 @@ import Contenedor from '../ui/Contenedor.astro';
     color: var(--color-texto-suave);
   }
 
-  select {
+  select, input {
     background-color: var(--color-fondo);
     color: var(--color-texto);
     border: var(--borde);
@@ -114,6 +115,7 @@ import Contenedor from '../ui/Contenedor.astro';
     font-size: 0.95rem;
   }
 
+  .conteo { margin: .75rem 0 0; }
   @media (min-width: 768px) {
     .barra-filtros {
       flex-direction: row;
@@ -121,7 +123,8 @@ import Contenedor from '../ui/Contenedor.astro';
     }
 
     .grupo-control {
-      min-width: 210px;
+      flex: 1;
+      min-width: 0;
     }
   }
 </style>

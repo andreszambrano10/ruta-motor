@@ -6,6 +6,7 @@ import { SITIO, MENU } from '../datos/sitio';
 
 <footer class="pie">
   <Contenedor class="pie-inner">
+    <a href={ruta("/")} aria-label="Ruta Motor, inicio"><img src={ruta(SITIO.logo.src)} alt={SITIO.logo.alt} width="150" /></a>
     <p class="pie-texto">{SITIO.pieTexto}</p>
     <nav aria-label="Enlaces del pie">
       <ul class="pie-enlaces">
@@ -16,7 +17,7 @@ import { SITIO, MENU } from '../datos/sitio';
             </li>
           ))
         }
-        <li><span class="pendiente" title="Pagina por definir en el mapa del sitio">Privacidad (por definir)</span></li>
+        <li><a href={ruta("/privacidad/")}>Privacidad</a></li>
       </ul>
     </nav>
   </Contenedor>
@@ -53,7 +54,8 @@ import { SITIO, MENU } from '../datos/sitio';
   }
 
   .pie-enlaces a:hover {
-    color: var(--color-marca);
+    color: var(--color-texto);
+    text-decoration: underline;
   }
 
   .pendiente {

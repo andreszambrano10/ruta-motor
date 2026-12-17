@@ -12,31 +12,26 @@ import { VEHICULOS_CATALOGO } from '../../datos/sitio';
           <article
             id={v.id}
             class="tarjeta"
-            data-categoria={v.categoria}
+            data-categoria={v.id}
             data-nombre={v.nombre}
+            data-busqueda={v.categoria + " " + v.descripcion + " " + v.etiquetas.join(" ")}
             data-indice={idx}
           >
             <img src={ruta(v.imagen)} alt={v.alt} width="400" height="250" />
             <div class="tarjeta-cuerpo">
-              <span class="chip">{v.categoria}</span>
+              <div class="chips">{v.etiquetas.map((etiqueta) => <span class="chip">{etiqueta}</span>)}</div>
               <h2>{v.nombre}</h2>
               <p>{v.descripcion}</p>
               <div class="acciones-tarjeta">
-                <button
-                  type="button"
-                  class="btn btn-secundario"
-                  disabled
-                  title="Ficha del modelo: ruta POR DEFINIR"
-                >
-                  Ver detalles
-                </button>
-                <a href={ruta("/contacto")} class="btn btn-primario">Consultar</a>
+                <a href={ruta('/catalogo/' + v.id + '/')} class="btn btn-secundario">Ver detalles</a>
+                <a href={ruta('/contacto/?categoria=' + v.id)} class="btn btn-primario">Consultar</a>
               </div>
             </div>
           </article>
         ))
       }
     </div>
+    <p id="sin-resultados" class="tarjeta" style="padding: 1.25rem" hidden>No hay resultados. Prueba otra búsqueda o limpia los filtros.</p>
   </Contenedor>
 </section>
 
@@ -85,10 +80,7 @@ import { VEHICULOS_CATALOGO } from '../../datos/sitio';
     margin-top: auto;
   }
 
-  button[disabled] {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 
   @media (min-width: 768px) {
     .grid-3 {

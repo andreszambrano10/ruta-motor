@@ -7,12 +7,12 @@ const faqs = [
     respuesta: 'No. Ruta Motor es una vitrina informativa conceptual y no ofrece inventario real.',
   },
   {
-    pregunta: '¿Los datos tecnicos son definitivos?',
+    pregunta: '¿Los datos técnicos son definitivos?',
     respuesta: 'No. Deben verificarse con el fabricante o distribuidor.',
   },
   {
-    pregunta: '¿Puedo pedir una recomendacion?',
-    respuesta: 'Si, mediante el formulario de contacto del proyecto.',
+    pregunta: '¿Puedo pedir una recomendación?',
+    respuesta: 'Puedes usar el selector en Inicio para obtener una orientación o preparar una consulta en el formulario.',
   },
 ];
 ---
@@ -23,10 +23,10 @@ const faqs = [
     <div class="lista-faq">
       {
         faqs.map((item) => (
-          <div class="tarjeta faq-item">
-            <h3>{item.pregunta}</h3>
+          <details class="tarjeta faq-item">
+            <summary>{item.pregunta}</summary>
             <p>{item.respuesta}</p>
-          </div>
+          </details>
         ))
       }
     </div>
@@ -44,6 +44,8 @@ const faqs = [
     padding: 1.25rem;
   }
 
+  summary { cursor: pointer; font-weight: 600; }
+  .faq-item p { margin-top: .75rem; }
   .faq-item p {
     margin: 0;
   }

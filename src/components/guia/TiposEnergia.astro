@@ -1,0 +1,23 @@
+---
+import Contenedor from '../ui/Contenedor.astro';
+const tipos = [
+  { titulo: 'Combustión', texto: 'Utiliza combustible y se abastece en estaciones de servicio.', revisar: 'Consumo, mantenimiento y costos de combustible.' },
+  { titulo: 'Híbrido', texto: 'Combina un motor de combustión y uno eléctrico. Los híbridos enchufables también se pueden recargar.', revisar: 'Tipo de híbrido, consumo según tu rutina y posibilidad de recarga.' },
+  { titulo: 'Eléctrico', texto: 'Usa energía almacenada en una batería que necesita recarga.', revisar: 'Puntos de carga, autonomía indicada por el fabricante y tiempos de recarga.' },
+];
+---
+<section class="seccion">
+  <Contenedor>
+    <h2>Combustión, híbrido o eléctrico</h2>
+    <p>Compara las formas de energía según tus recorridos y los recursos disponibles.</p>
+    <div class="tipos">
+      {tipos.map(t => <article class="tarjeta"><h3>{t.titulo}</h3><p>{t.texto}</p><p><strong>Qué revisar:</strong> {t.revisar}</p></article>)}
+    </div>
+  </Contenedor>
+</section>
+<style>
+  .tipos { display: grid; gap: 1rem; }
+  article { padding: 1.25rem; }
+  article p:last-child { margin-bottom: 0; }
+  @media(min-width:768px) { .tipos { grid-template-columns: repeat(3, 1fr); } }
+</style>

@@ -1,58 +1,110 @@
 ---
 import Contenedor from '../ui/Contenedor.astro';
+import { ruta } from '../../datos/rutas';
+import { VEHICULOS_CATALOGO } from '../../datos/sitio';
 ---
 
 <section id="formulario" class="seccion">
   <Contenedor>
     <form id="form-contacto" class="formulario-caja">
+      <p>Prepara tu consulta para copiarla o descargarla. Este sitio de demostración no envía mensajes a un servidor. Usa datos de prueba.</p>
       <div class="campo">
         <label for="nombre">Nombre *</label>
-        <input type="text" id="nombre" name="nombre" required />
+        <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="100" required />
       </div>
 
       <div class="campo">
-        <label for="correo">Correo electronico *</label>
-        <input type="email" id="correo" name="correo" required />
+        <label for="correo">Correo electrónico *</label>
+        <input type="email" id="correo" name="correo" autocomplete="email" maxlength="150" required />
       </div>
 
       <div class="campo">
-        <label for="categoria">Categoria de interes</label>
-        <select id="categoria" name="categoria">
-          <option value="Deportivos">Deportivos</option>
-          <option value="SUV">SUV</option>
-          <option value="Electricos">Electricos</option>
-          <option value="Aun no lo se">Aun no lo se</option>
+        <label for="categoria">Categoría de interes</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecciona una categoría</option>
+          {VEHICULOS_CATALOGO.map(v => <option value={v.id}>{v.categoria}</option>)}
+          <option value="indeciso">Aún no lo sé</option>
         </select>
       </div>
 
       <div class="campo">
         <label for="mensaje">Mensaje *</label>
-        <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+        <textarea id="mensaje" name="mensaje" rows="4" maxlength="1500" required></textarea>
       </div>
 
       <div class="campo-check">
         <input type="checkbox" id="consentimiento" name="consentimiento" required />
         <label for="consentimiento">
-          Acepto que se utilicen mis datos unicamente para responder a este mensaje
+          Acepto preparar la consulta en este dispositivo.
         </label>
       </div>
 
-      <button type="submit" class="btn btn-primario">Enviar mensaje</button>
+      <button type="submit" class="btn btn-primario">Preparar mensaje</button>
       <p id="estado-formulario" class="estado-demo" aria-live="polite"></p>
+      <div id="consulta-lista" class="campo" hidden>
+        <label for="texto-consulta">Tu consulta preparada</label>
+        <textarea id="texto-consulta" rows="8" readonly></textarea>
+        <div class="acciones">
+          <button type="button" id="copiar-consulta" class="btn btn-secundario">Copiar consulta</button>
+          <button type="button" id="descargar-consulta" class="btn btn-secundario">Descargar consulta</button>
+        </div>
+      </div>
+      <a href={ruta('/privacidad/')} class="privacidad">Consulta nuestra política de privacidad</a>
     </form>
   </Contenedor>
 </section>
 
 <script>
-  const form = document.getElementById('form-contacto') as HTMLFormElement | null;
-  const estado = document.getElementById('estado-formulario');
+  const form = document.querySelector<HTMLFormElement>('#form-contacto');
+  const estado = document.querySelector<HTMLElement>('#estado-formulario');
+  const lista = document.querySelector<HTMLElement>('#consulta-lista');
+  const salida = document.querySelector<HTMLTextAreaElement>('#texto-consulta');
+  const categoria = document.querySelector<HTMLSelectElement>('#categoria');
+  const inicial = new URLSearchParams(location.search).get('categoria');
+  if (categoria && inicial && Array.from(categoria.options).some(o => o.value === inicial)) categoria.value = inicial;
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (estado) {
-      estado.textContent =
-        'Demostracion visual: no existe un servicio de envio real conectado en esta etapa.';
+    if (!form.reportValidity() || !salida || !lista || !categoria) return;
+    const datos = new FormData(form);
+    salida.value = [
+      'Consulta | Ruta Motor',
+      'Nombre: ' + datos.get('nombre'),
+      'Correo: ' + datos.get('correo'),
+      'Categoría: ' + categoria.selectedOptions[0]?.textContent,
+      '',
+      String(datos.get('mensaje')),
+    ].join('\n');
+    lista.hidden = false;
+    if (estado) estado.textContent = 'Tu consulta quedó preparada en esta demostración. Puedes copiarla o descargarla; no se ha enviado.';
+  });
+  form?.addEventListener('input', (e) => {
+    if (e.target === salida) return;
+    if (lista) lista.hidden = true;
+    if (estado) estado.textContent = '';
+  });
+  document.querySelector('#copiar-consulta')?.addEventListener('click', async () => {
+    if (!salida || !estado) return;
+    try {
+      await navigator.clipboard.writeText(salida.value);
+      estado.textContent = 'Consulta copiada.';
+    } catch {
+      salida.focus();
+      salida.select();
+      estado.textContent = 'Texto seleccionado. Usa Ctrl+C o el menú de copiar.';
     }
+  });
+  document.querySelector('#descargar-consulta')?.addEventListener('click', () => {
+    if (!salida) return;
+    const url = URL.createObjectURL(new Blob([salida.value], { type: 'text/plain;charset=utf-8' }));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'consulta-ruta-motor.txt';
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (estado) estado.textContent = 'Descarga preparada.';
   });
 </script>
 
@@ -102,6 +154,8 @@ import Contenedor from '../ui/Contenedor.astro';
     margin-top: 0.25rem;
   }
 
+  .acciones { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .privacidad { text-decoration: underline; font-size: .88rem; }
   .estado-demo {
     margin: 0;
     font-size: 0.88rem;

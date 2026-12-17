@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contenedor from '../components/ui/Contenedor.astro';
+import { ruta } from '../datos/rutas';
+---
+<BaseLayout titulo="Privacidad | Ruta Motor">
+  <section class="seccion"><Contenedor>
+    <h1>Privacidad</h1>
+    <h2>Datos del formulario</h2>
+    <p>Ruta Motor es un proyecto académico. El formulario prepara una consulta en tu dispositivo: no envía datos a un servidor ni los almacena en una base de datos. Puedes copiarla o descargarla si así lo decides.</p>
+    <h2>Uso del sitio</h2>
+    <p>El selector usa tus respuestas para mostrar una recomendación orientativa durante la visita. El proyecto no incorpora herramientas de seguimiento publicitario. El proveedor de alojamiento puede registrar datos técnicos de acceso según sus propias políticas.</p>
+    <a class="btn btn-secundario" href={ruta('/contacto/')}>Volver a contacto</a>
+  </Contenedor></section>
+</BaseLayout>

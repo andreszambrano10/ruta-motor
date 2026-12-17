@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contenedor from '../../components/ui/Contenedor.astro';
+import { VEHICULOS_CATALOGO } from '../../datos/sitio';
+import { ruta } from '../../datos/rutas';
+
+export function getStaticPaths() {
+  return VEHICULOS_CATALOGO.map(vehiculo => ({
+    params: { id: vehiculo.id },
+    props: { vehiculo },
+  }));
+}
+const { vehiculo: v } = Astro.props;
+---
+<BaseLayout titulo={v.nombre + ' | Ruta Motor'}>
+  <section class="seccion">
+    <Contenedor>
+      <a class="volver" href={ruta('/catalogo/')}>← Volver al catálogo</a>
+      <div class="ficha">
+        <img src={ruta(v.imagen)} alt={v.alt} width="720" height="450" />
+        <div>
+          <p class="categoria">{v.categoria}</p>
+          <h1>{v.nombre}</h1>
+          <p>{v.descripcion}</p>
+          <h2>¿Para quién es?</h2>
+          <p>{v.uso}</p>
+          <h2>Qué debes comparar</h2>
+          <ul>{v.criterios.map(criterio => <li>{criterio}</li>)}</ul>
+          <div class="acciones">
+            <a href={ruta('/contacto/?categoria=' + v.id)} class="btn btn-primario">Consultar esta categoría</a>
+            <a href={ruta('/guia/')} class="btn btn-secundario">Ver guía</a>
+          </div>
+        </div>
+      </div>
+      <p class="aviso">Ficha editorial de una categoría. Imagen y denominación ilustrativas: no representa un vehículo en venta ni especificaciones de un modelo concreto.</p>
+    </Contenedor>
+  </section>
+</BaseLayout>
+<style>
+  .volver { display: inline-block; margin-bottom: 1.5rem; text-decoration: underline; color: var(--color-texto-suave); }
+  .ficha { display: grid; gap: 2rem; align-items: start; }
+  .ficha img { width: 100%; border: var(--borde); border-radius: var(--radio); aspect-ratio: 16/10; object-fit: cover; }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); }
+  h2 { font-size: 1.2rem; margin-top: 1.5rem; }
+  ul { padding-left: 1.3rem; color: var(--color-texto-suave); }
+  .categoria { font-weight: 600; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .aviso { margin-top: 2rem; padding: 1rem; background: var(--color-superficie); border: var(--borde); border-radius: var(--radio); }
+  @media(min-width: 768px) { .ficha { grid-template-columns: 1.1fr 1fr; } }
+</style>

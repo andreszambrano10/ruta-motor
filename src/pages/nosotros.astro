@@ -1,4 +1,6 @@
 ---
+import Contenedor from '../components/ui/Contenedor.astro';
+import { ruta } from '../datos/rutas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Presentacion from '../components/nosotros/Presentacion.astro';
 import NuestrosPrincipios from '../components/nosotros/NuestrosPrincipios.astro';
@@ -9,4 +11,5 @@ import InformacionResponsable from '../components/nosotros/InformacionResponsabl
   <Presentacion />
   <NuestrosPrincipios />
   <InformacionResponsable />
+  <section class="seccion"><Contenedor><h2>Continúa explorando</h2><p>Descubre las categorías o empieza por nuestra guía de elección.</p><a class="btn btn-primario" href={ruta("/catalogo/")}>Explorar catálogo</a></Contenedor></section>
 </BaseLayout>

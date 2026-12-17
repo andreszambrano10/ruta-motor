@@ -4,22 +4,25 @@ import Contenedor from '../ui/Contenedor.astro';
 
 const categorias = [
   {
+    id: 'deportivos',
     titulo: 'Deportivos',
-    descripcion: 'Diseno dinamico y una experiencia de conduccion enfocada en el rendimiento.',
+    descripcion: 'Diseño dinámico y una experiencia de conducción enfocada en el rendimiento.',
     imagen: '/imagenes/categoria_deportivos.webp',
     alt: 'deportivo en carretera',
   },
   {
+    id: 'suv',
     titulo: 'SUV',
     descripcion: 'Espacio y versatilidad para planes cotidianos y escapadas.',
     imagen: '/imagenes/categoria_suv.webp',
-    alt: 'SUV de diseno moderno',
+    alt: 'SUV de diseño moderno',
   },
   {
-    titulo: 'Electricos',
-    descripcion: 'Conoce una alternativa de movilidad impulsada por energia electrica.',
+    id: 'electricos',
+    titulo: 'Eléctricos',
+    descripcion: 'Conoce una alternativa de movilidad impulsada por energía electrica.',
     imagen: '/imagenes/categoria_electricos.webp',
-    alt: 'automovil electrico rojo',
+    alt: 'automóvil electrico rojo',
   },
 ];
 ---
@@ -28,7 +31,7 @@ const categorias = [
   <Contenedor>
     <div class="cabecera-seccion">
       <h2>¿Que tipo de auto buscas?</h2>
-      <p>Empieza por el estilo de vehiculo que mejor responde a tu dia a dia.</p>
+      <p>Empieza por el estilo de vehiculo que mejor responde a tu día a dia.</p>
     </div>
 
     <div class="grid-3">
@@ -40,6 +43,7 @@ const categorias = [
             <div class="tarjeta-cuerpo">
               <h3>{cat.titulo}</h3>
               <p>{cat.descripcion}</p>
+              <a href={ruta('/catalogo/?categoria=' + cat.id)} class="btn btn-secundario">Explorar {cat.titulo.toLowerCase()}</a>
             </div>
           </article>
         ))
@@ -74,7 +78,7 @@ const categorias = [
   }
 
   .tarjeta-cuerpo p {
-    margin-bottom: 0;
+    margin-bottom: 1rem;
   }
 
   .pie-seccion {
